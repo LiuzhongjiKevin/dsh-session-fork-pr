@@ -1,0 +1,64 @@
+{
+  "name": "dsh-session-fork-pr",
+  "version": "0.5.0",
+  "description": "GitHub-style session fork tree, interactive branch map, and quote-backed conversation PR review workflow for DeepSeek Harness (DSH).",
+  "license": "MIT",
+  "author": "LiuzhongjiKevin",
+  "type": "module",
+  "main": "./index.js",
+  "icon": "./icon.svg",
+  "homepage": "https://github.com/LiuzhongjiKevin/dsh-session-fork-pr#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LiuzhongjiKevin/dsh-session-fork-pr.git"
+  },
+  "bugs": {
+    "url": "https://github.com/LiuzhongjiKevin/dsh-session-fork-pr/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "session-tree",
+    "session-fork",
+    "conversation-pr",
+    "branch-map",
+    "pull-request",
+    "workflow",
+    "ui"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg",
+    "./locale/en.json": "./locale/en.json",
+    "./locale/zh.json": "./locale/zh.json"
+  },
+  "files": [
+    "*.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

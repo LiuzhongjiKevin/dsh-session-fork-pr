@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="fork" x1="32" y1="24" x2="96" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="pr" x1="92" y1="92" x2="40" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)" stroke="#334155" stroke-width="2"/>
+  <!-- Main trunk and fork branch -->
+  <path d="M40 36 V92" stroke="url(#fork)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M40 52 C40 68 88 58 88 76 V92" stroke="url(#fork)" stroke-width="7" stroke-linecap="round"/>
+  <!-- Purple dashed PR merge arc back to parent -->
+  <path d="M88 70 C88 42 74 36 54 36" stroke="url(#pr)" stroke-width="6" stroke-linecap="round" stroke-dasharray="8 7"/>
+  <path d="M62 27 L51 36 L62 45" stroke="#c084fc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Nodes -->
+  <circle cx="40" cy="36" r="10" fill="#0f172a" stroke="#60a5fa" stroke-width="6"/>
+  <circle cx="40" cy="92" r="9" fill="#0f172a" stroke="#38bdf8" stroke-width="6"/>
+  <circle cx="88" cy="92" r="10" fill="#0f172a" stroke="#c084fc" stroke-width="6"/>
+</svg>
