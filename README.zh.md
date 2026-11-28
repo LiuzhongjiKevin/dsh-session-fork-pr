@@ -19,6 +19,12 @@
 
 > **免构建、即插即用**：本插件内置 Cordis 组合包声明（`dsh.bundle`）、宿主模块、双语元数据（`locale/`）、插件图标（`icon.svg`）与预构建客户端，无 `prepare` 构建脚本，通过 GitHub、npm、DSH「发现」索引或 `.tgz` 安装均**无需额外配置 `allowBuilds` 授权**。
 
+## 16 秒完整交互演示
+
+*侧栏多层分支树 → 点击跨级紫色 PR 虚线展开原文出处 → 逐条审阅并采纳 PR #3 → 分支地图实时出现新的合入箭头：*
+
+![DSH Session Fork & PR 实机交互演示](./assets/demo.gif)
+
 ---
 
 ## 0.5.0 界面预览

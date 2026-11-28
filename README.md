@@ -19,6 +19,12 @@ Explore side quests in parallel forked sessions **without polluting your main th
 
 > **Zero build step required.** This package ships pre-built ESM code with a Cordis bundle patch (`dsh.bundle`), so it installs directly from GitHub, npm, DSH Discover indexes, or a `.tgz` archive without requiring `allowBuilds`.
 
+## Live Demo (16s)
+
+*Nested fork tree → click cross-level purple PR arrow to inspect verbatim quote provenance → review & accept pending PR #3 → Branch Map updates live:*
+
+![DSH Session Fork & PR Interactive Demo](./assets/demo.gif)
+
 ---
 
 ## Screenshots (v0.5.0)

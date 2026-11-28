@@ -10,7 +10,7 @@
   "homepage": "https://github.com/LiuzhongjiKevin/dsh-session-fork-pr#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/LiuzhongjiKevin/dsh-session-fork-pr.git"
+    "url": "git+https://github.com/LiuzhongjiKevin/dsh-session-fork-pr.git"
   },
   "bugs": {
     "url": "https://github.com/LiuzhongjiKevin/dsh-session-fork-pr/issues"
