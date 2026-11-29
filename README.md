@@ -1,141 +1,139 @@
 <div align="center">
-  <img src="./icon.svg" width="76" height="76" alt="DSH Session Fork & PR icon" />
-  <h1>dsh-session-fork-pr</h1>
-  <p><strong>GitHub-style Session Fork Tree, Interactive Branch Map & Quote-Backed Conversation PR Workflow for DeepSeek Harness (DSH)</strong></p>
+  <img src="./icon.svg" width="76" height="76" alt="DSH 会话分支树与对话 PR 图标" />
+  <h1>dsh-session-fork-pr（DSH 会话分支树与对话 PR）</h1>
+  <p><strong>为 DeepSeek Harness (DSH) 带来类 GitHub 的会话分支树、交互式分支地图与可溯源逐条审阅式对话 PR 工作流</strong></p>
   <p>
-    English · <a href="./README.zh.md">简体中文</a>
+    简体中文 · <a href="./README.en.md">English</a>
   </p>
   <p>
     <img src="https://img.shields.io/badge/version-0.5.0-blue" alt="Version 0.5.0" />
     <img src="https://img.shields.io/badge/DSH-%3E%3D0.2.2--rc.5-6366f1" alt="DSH >=0.2.2-rc.5" />
     <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License" />
-    <img src="https://img.shields.io/badge/install-plug--and--play-10b981" alt="Zero-build plug-and-play" />
+    <img src="https://img.shields.io/badge/安装方式-免构建即插即用-10b981" alt="免构建即插即用" />
   </p>
 </div>
 
 ---
 
-Explore side quests in parallel forked sessions **without polluting your main thread**, visualize multi-level lineage in an **interactive Branch Map**, and merge only **reviewed, quote-backed conclusions** back into any ancestor session via **Conversation Pull Requests**.
+在子分支中并行探索问题而不污染主线上下文，通过 **分支地图** 一眼掌握多层分叉与跨级合入脉络，再像代码 Pull Request 一样**划选出处、提炼结论、逐条审阅并采纳回父会话**。
 
-> **Zero build step required.** This package ships pre-built ESM code with a Cordis bundle patch (`dsh.bundle`), so it installs directly from GitHub, npm, DSH Discover indexes, or a `.tgz` archive without requiring `allowBuilds`.
+> **免构建、即插即用**：本插件内置 Cordis 组合包声明（`dsh.bundle`）、宿主模块、双语元数据（`locale/`）、插件图标（`icon.svg`）与预构建客户端，无 `prepare` 构建脚本，通过 GitHub、npm、DSH「发现」索引或 `.tgz` 安装均**无需额外配置 `allowBuilds` 授权**。
 
-## Live Demo (16s)
+## 16 秒完整交互演示
 
-*Nested fork tree → click cross-level purple PR arrow to inspect verbatim quote provenance → review & accept pending PR #3 → Branch Map updates live:*
+*侧栏多层分支树 → 点击跨级紫色 PR 虚线展开原文出处 → 逐条审阅并采纳 PR #3 → 分支地图实时出现新的合入箭头：*
 
-![DSH Session Fork & PR Interactive Demo](./assets/demo.gif)
-
----
-
-## Screenshots (v0.5.0)
-
-### 1. Interactive Branch Map & Session Fork Tree
-Open **Branch Map (`分支地图`)** from the conversation header to see the entire active fork family at a glance:
-- **Blue box & blue path**: current session and its ancestor lineage
-- **Purple dashed arrows (`PR #N`)**: accepted cross-level or parent-level Conversation PRs
-- Click any node to jump straight to that session; zoom in/out freely
-
-![Interactive Branch Map and Session Fork Tree](./assets/branch-map.png)
-
-### 2. Accepted PR Provenance & Quote Inspection
-Click any purple dashed merge line or PR badge on the Branch Map to inspect the accepted conclusions and expand the exact original turn & quoted text preserved at merge time.
-
-![Branch Map Accepted PR Detail](./assets/branch-map-pr-detail.png)
-
-### 3. Conversation PR Review Queue & History
-Parent sessions get a dedicated **Review Queue & History (`合入请求` / `审阅历史`)** where you can inspect, edit, reject, link, or explicitly supersede prior accepted decisions before delivering them on the parent's next natural turn.
-
-![Conversation PR Review Panel](./assets/pr-review.png)
+![DSH Session Fork & PR 实机交互演示](./assets/demo.gif)
 
 ---
 
-## Key Features
+## 0.5.0 界面预览
 
-- **Nested Session Fork Tree in Sidebar**
-  - Fork from the sidebar row, context menu, or any assistant turn (`在新对话中分支`), supporting arbitrary multi-level nesting.
-  - Inline rename input on branch creation (`分支 · <parent>`), live turn counter (including inherited history), `+ / −` in-place collapse/expand, workspace search (title, workspace, session ID, and indexed messages), and archive filtering.
-- **Interactive Branch Map (`v0.5.0`)**
-  - Visualizes the connected non-archived fork family in a dedicated conversation view tab.
-  - Highlights current session + ancestor chain in blue, accepted PR merges (including skipped-generation cross-level merges) as clickable purple dashed arrows.
-  - Click any merge arrow to view accepted conclusions and expand saved verbatim quotes.
-- **Three Ways to Merge Conclusions Back Up**
-  1. **One-reply quick merge (`合入上级会话`)**: Click under any assistant answer, preview the Q&A turn, choose an ancestor target, and confirm to distill one conclusion.
-  2. **Custom Conversation PR (`自定义 PR`)**: Search & pick specific turns, highlight exact text spans (`引用所选文字`), distill into point-by-point or consolidated conclusions, review drafts with provenance, and submit or review-and-merge immediately.
-  3. **Whole-branch distillation (`整段交给 DSH`)**: Once a branch converges, let DSH read the entire thread and extract only newly settled conclusions (skipping background notes, open questions, or already-handled items).
-- **Controlled Parent Review & Safe Delivery**
-  - Parent/ancestor sessions review proposals item-by-item: **accept, edit, reject, or supersede** an existing active decision.
-  - Accepted items are queued and injected into the parent session on the **next natural user prompt**, with verified host delivery receipts (`已交付`).
-- **Safe & Reversible Storage**
-  - Branches remain ordinary native DSH sessions even if you disable or remove the plugin.
-  - Lineage, PRs, and delivery receipts persist cleanly in `$DSH_HOME/storages/conversation-pr/state.json`.
+### 1. 交互式分支地图与侧栏会话树
+在会话顶部打开 **分支地图**：
+- **蓝框与蓝线**：标记当前会话及其祖先路径
+- **紫色虚线箭头（`PR #N`）**：标记已采纳的对话 PR（支持跨级直接合入祖先会话）
+- 点击节点直接跳转对应对话，支持缩放查看完整未归档会话家族
+
+![分支地图与侧栏会话树](./assets/branch-map.png)
+
+### 2. 已采纳 PR 详情与原文出处溯源
+点击分支地图上的紫色虚线或 `PR` 编号，即可查看该次已采纳的结论条目，并展开核对合入时保存的原始轮次与逐字引文。
+
+![分支地图已采纳 PR 详情](./assets/branch-map-pr-detail.png)
+
+### 3. 对话 PR 审阅队列与审阅历史
+父会话与子会话均支持独立的 **合入请求 / 审阅历史** 面板：逐条核对、修订、拒绝或显式替换先前决定，采纳后在下次自然提问时自动安全投递并记录宿主回执。
+
+![对话 PR 审阅界面](./assets/pr-review.png)
 
 ---
 
-## Installation (Plug-and-Play)
+## 安装指南（即插即用）
 
-Tested on **DeepSeek Harness Desktop & Web `0.2.2-rc.5`** (`engines.dsh: >=0.2.2-rc.5 <0.3.0`).
+适配 **DeepSeek Harness 桌面版 / Web 版 `0.2.2-rc.5`**（`engines.dsh: >=0.2.2-rc.5 <0.3.0`）。
 
-### Option 1: Install from GitHub (Recommended — No Build Permission Needed)
+### 方式一：通过 GitHub 直接安装（推荐，免构建授权）
 
-**Via DSH Desktop UI:**
-1. Open **Plugins → Add Plugin (`插件 → 添加插件`)**.
-2. Paste:
+**桌面端界面安装：**
+1. 在 DSH 打开 **插件 → 添加插件**。
+2. 输入以下地址：
    ```text
    github:LiuzhongjiKevin/dsh-session-fork-pr
    ```
-3. Click **Install → Enable immediately** (restart DSH if prompted).
+3. 点击 **安装 → 立即启用**。若提示重启，退出并重新打开 DSH 即可。
 
-**Via DSH CLI:**
-```bash
-# For DSH Desktop profile
+**CLI 命令行安装：**
+```powershell
+# 桌面版 profile
 dsh plugin --profile desktop add github:LiuzhongjiKevin/dsh-session-fork-pr
 
-# For DSH Web profile
+# Web 版 profile
 dsh plugin --profile web add github:LiuzhongjiKevin/dsh-session-fork-pr
 ```
 
-### Option 2: Install via DSH Discover / Community Marketplaces
-- **DSH Official Discover Index (`发现`)**: Enable the experimental **Custom Plugin Index (`自定义插件索引`)** bundle, add the index URL, search `Session Fork & PR` or `dsh-session-fork-pr`, and click **Install**.
-- **In-app `dsh-market` / `dsh-1024store`**: Search `dsh-session-fork-pr` and install with one click.
+### 方式二：通过 DSH「发现」索引或社区插件市场搜索安装
+- **DSH 官方自定义插件索引（发现）**：在 **插件 → 实验性插件** 中开启 **自定义插件索引**，添加索引 URL 后搜索 `会话分支树与对话 PR` 或 `dsh-session-fork-pr` 一键安装。
+- **社区市场（`dsh-market` / `dsh-1024store`）**：在插件市场内直接搜索 `dsh-session-fork-pr` 安装启用。
 
-### Option 3: Install from npm (Once Published)
-```bash
+### 方式三：通过 npm 安装（发布到 npm 后可用）
+```powershell
 dsh plugin --profile desktop add dsh-session-fork-pr
 ```
 
-### Option 4: Offline `.tgz` Tarball (GitHub Releases)
-1. Download `dsh-session-fork-pr-0.5.0.tgz` from [Releases](https://github.com/LiuzhongjiKevin/dsh-session-fork-pr/releases) (keep `.tgz` compressed).
-2. In DSH Desktop, open **Plugins → Add Plugin**, paste the full file path, and click **Install → Enable**.
-   Or via CLI:
+### 方式四：离线 `.tgz` 压缩包安装（GitHub Releases）
+1. 从 [Releases](https://github.com/LiuzhongjiKevin/dsh-session-fork-pr/releases) 下载 `dsh-session-fork-pr-0.5.0.tgz`（保留压缩格式，不要解压）。
+2. 在 DSH 打开 **插件 → 添加插件**，粘贴文件的完整绝对路径，点击 **安装 → 立即启用**；或完全退出桌面版后执行：
    ```powershell
    dsh plugin --profile desktop add ./dsh-session-fork-pr-0.5.0.tgz
    ```
 
 ---
 
-## Upgrading from `dsh-conversation-pr`
+## 使用说明
 
-If you previously installed `dsh-conversation-pr` (`0.1.0` – `0.5.0`):
-1. Remove the old package first (`dsh plugin --profile desktop remove dsh-conversation-pr`) so both bundles do not register duplicate UI slots.
-2. Install `dsh-session-fork-pr`.
-3. Your existing branch relationships, PR history, and delivery receipts stored in `$DSH_HOME/storages/conversation-pr/state.json` are **automatically preserved**.
+### 分支地图（v0.5.0 新增）
+- 在会话顶部点击 **分支地图** 切换视图，点击任意节点直接进入对应会话。
+- 蓝框标记当前会话，蓝线标出其祖先路径；紫色虚线箭头指向采纳结论的目标会话（支持跨级合入）。
+- 点击紫色虚线或 PR 编号可查看已采纳条目，并展开当时保存的原文出处；地图展示当前相连的所有未归档会话。
+
+### 会话分支树与搜索
+- 右键会话选择 **分叉会话**，或点击某轮回复下方的 **在新对话中分支**，新分支会自动挂在来源会话下并支持无限嵌套。
+- 点击会话行的 **分支** 时，命名框会紧跟该行出现，默认选中「分支 · 父会话名称」；按 `Enter` 确认，直接输入替换，按 `Esc` 取消。
+- 每行右侧显示当前轮次（含分叉继承历史）；父行左侧 `+ / −` 原地展开收起，右侧蓝色 fork 图标与会话名等高；新建分支自动展开父行。
+- 点击工作区标题旁放大镜可检索标题、工作区、会话 ID（开启正文索引时也可搜消息），打开结果自动展开祖先并定位。
+- 支持右键/省略号菜单原生归档、工作区筛选已归档会话，以及通过 **⋯** 切换原生工作区管理器并返回分支树。
+
+### 三种对话 PR 合入方式
+1. **单条回复快捷合入**：在子会话回答下方点击 **合入上级会话**，弹窗展开核对当轮提问与回答，选定目标祖先并 **确认提交**，DSH 提炼一条结论合入（同一条回答合入同一目标去重）。
+2. **自定义 PR（默认）**：点击侧栏子会话行的 **PR**，搜索并勾选多轮，或展开某轮划选原文点击 **引用所选文字** 缩小引用范围；支持 **生成结论**（按观点提炼）或 **总结为一条结论**，核对出处后 **提交 PR** 或直接 **审阅并合入**。
+3. **整段交给 DSH**：讨论收敛时切换至 **整段交给 DSH**，DSH 阅读全部轮次，仅提炼新增明确结论及出处（自动跳过背景材料、未决问题与已处理项）。
+
+### 审阅、替换决定与安全投递
+- 根会话行点击 **合入请求**（子会话在 **PR → 合入请求** 中查看），可查看待审队列与 **审阅历史**，逐项核对、修订、拒绝、关联或替换目标会话中仍有效的先前决定。
+- 勾选条目点击 **合入所选结论** 后，父会话在下次自然提问时收到已采纳结论与适用条件，并在宿主会话记录中核验投递编号（显示 **已交付**）。
 
 ---
 
-## Development & Tests
+## 从旧名 `dsh-conversation-pr` 无缝升级
+
+如果你此前安装过 `dsh-conversation-pr`（0.1.0–0.5.0）：
+1. 先卸载旧包：`dsh plugin --profile desktop remove dsh-conversation-pr`（避免双包注册重复 UI 槽位）。
+2. 安装新包 `dsh-session-fork-pr`。
+3. 已有分支关系、已提交 PR 与合入记录仍保存在 `$DSH_HOME/storages/conversation-pr/state.json`，**升级后自动继承、零数据丢失**。停用或卸载插件后，原有分支仍是普通 DSH 会话。
+
+---
+
+## 本地测试
 
 ```bash
 npm test
 ```
 
-No build step is required; all host and client modules are pure ESM JavaScript validated by Node's built-in test runner (`node --test test/*.test.mjs`).
+## 参考与致谢
 
----
-
-## Acknowledgements
-
-- Official [DSH Bundle Publishing Guide](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/docs/user/develop/basic/publish.md) & [Plugin Market Index Docs](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/docs/user/guide/plugin-market.md)
-- Interaction design inspired by [dsh-sidechat-plugin](https://github.com/daodishisha28/dsh-sidechat-plugin) (quote distillation) and [dsh-session-git](https://github.com/golemkit/dsh-session-git) (next-turn delivery). Implemented independently.
+- [DSH 官方组合包文档](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/docs/user/develop/basic/publish.zh.md) · [官方插件索引文档](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/docs/user/guide/plugin-market.zh.md) · [官方插件管理界面](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/packages/client/ui-plugin-manager/README.zh.md)
+- 交互参考 [dsh-sidechat-plugin](https://github.com/daodishisha28/dsh-sidechat-plugin) 的引用与提炼，以及 [dsh-session-git](https://github.com/golemkit/dsh-session-git) 的下一轮投递。本插件独立实现。
 
 ## License
 
