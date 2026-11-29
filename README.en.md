@@ -121,15 +121,6 @@ dsh plugin --profile desktop add github:LiuzhongjiKevin/dsh-session-fork-pr
 
 ---
 
-## Upgrading from `dsh-conversation-pr`
-
-If you previously installed `dsh-conversation-pr` (`0.1.0` – `0.5.0`):
-1. Remove the old package first (`dsh plugin --profile desktop remove dsh-conversation-pr`) so both bundles do not register duplicate UI slots.
-2. Install `dsh-session-fork-pr`.
-3. Your existing branch relationships, PR history, and delivery receipts stored in `$DSH_HOME/storages/conversation-pr/state.json` are **automatically preserved**.
-
----
-
 ## Development & Tests
 
 ```bash

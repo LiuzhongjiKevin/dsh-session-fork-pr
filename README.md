@@ -120,15 +120,7 @@ dsh plugin --profile desktop add github:LiuzhongjiKevin/dsh-session-fork-pr
 ### 审阅、替换决定与安全投递
 - 根会话行点击 **合入请求**（子会话在 **PR → 合入请求** 中查看），可查看待审队列与 **审阅历史**，逐项核对、修订、拒绝、关联或替换目标会话中仍有效的先前决定。
 - 勾选条目点击 **合入所选结论** 后，父会话在下次自然提问时收到已采纳结论与适用条件，并在宿主会话记录中核验投递编号（显示 **已交付**）。
-
----
-
-## 从旧名 `dsh-conversation-pr` 无缝升级
-
-如果你此前安装过 `dsh-conversation-pr`（0.1.0–0.5.0）：
-1. 先卸载旧包：`dsh plugin --profile desktop remove dsh-conversation-pr`（避免双包注册重复 UI 槽位）。
-2. 安装新包 `dsh-session-fork-pr`。
-3. 已有分支关系、已提交 PR 与合入记录仍保存在 `$DSH_HOME/storages/conversation-pr/state.json`，**升级后自动继承、零数据丢失**。停用或卸载插件后，原有分支仍是普通 DSH 会话。
+- 停用或卸载插件后，原有分支仍是普通 DSH 会话，分支关系与 PR 记录保存在 `$DSH_HOME/storages/conversation-pr/state.json`，零锁定、随时可恢复。
 
 ---
 
