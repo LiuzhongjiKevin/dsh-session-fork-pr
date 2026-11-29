@@ -6,7 +6,7 @@
     简体中文 · <a href="./README.en.md">English</a>
   </p>
   <p>
-    <img src="https://img.shields.io/badge/version-0.5.0-blue" alt="Version 0.5.0" />
+    <a href="https://www.npmjs.com/package/dsh-session-fork-pr"><img src="https://img.shields.io/npm/v/dsh-session-fork-pr?color=blue&label=npm" alt="npm version" /></a>
     <img src="https://img.shields.io/badge/DSH-%3E%3D0.2.2--rc.5-6366f1" alt="DSH >=0.2.2-rc.5" />
     <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License" />
     <img src="https://img.shields.io/badge/安装方式-免构建即插即用-10b981" alt="免构建即插即用" />
@@ -53,33 +53,33 @@
 
 适配 **DeepSeek Harness 桌面版 / Web 版 `0.2.2-rc.5`**（`engines.dsh: >=0.2.2-rc.5 <0.3.0`）。
 
-### 方式一：通过 GitHub 直接安装（推荐，免构建授权）
+### 方式一：通过 npm 一键安装（推荐，最短命令）
 
 **桌面端界面安装：**
 1. 在 DSH 打开 **插件 → 添加插件**。
-2. 输入以下地址：
+2. 直接输入包名：
    ```text
-   github:LiuzhongjiKevin/dsh-session-fork-pr
+   dsh-session-fork-pr
    ```
 3. 点击 **安装 → 立即启用**。若提示重启，退出并重新打开 DSH 即可。
 
 **CLI 命令行安装：**
 ```powershell
 # 桌面版 profile
-dsh plugin --profile desktop add github:LiuzhongjiKevin/dsh-session-fork-pr
+dsh plugin --profile desktop add dsh-session-fork-pr
 
 # Web 版 profile
-dsh plugin --profile web add github:LiuzhongjiKevin/dsh-session-fork-pr
+dsh plugin --profile web add dsh-session-fork-pr
 ```
 
-### 方式二：通过 DSH「发现」索引或社区插件市场搜索安装
-- **DSH 官方自定义插件索引（发现）**：在 **插件 → 实验性插件** 中开启 **自定义插件索引**，添加索引 URL 后搜索 `会话分支树与对话 PR` 或 `dsh-session-fork-pr` 一键安装。
-- **社区市场（`dsh-market` / `dsh-1024store`）**：在插件市场内直接搜索 `dsh-session-fork-pr` 安装启用。
-
-### 方式三：通过 npm 安装（发布到 npm 后可用）
+### 方式二：通过 GitHub 直接安装（同样免构建授权）
 ```powershell
-dsh plugin --profile desktop add dsh-session-fork-pr
+dsh plugin --profile desktop add github:LiuzhongjiKevin/dsh-session-fork-pr
 ```
+
+### 方式三：通过 DSH「发现」索引或社区插件市场搜索安装
+- **社区市场（`dsh-1024store` / `dsh-market`）**：在插件市场内直接搜索 `dsh-session-fork-pr` 安装启用。
+- **DSH 官方自定义插件索引（发现）**：在 **插件 → 实验性插件** 中开启 **自定义插件索引**，添加索引 URL 后搜索 `会话分支树与对话 PR` 或 `dsh-session-fork-pr` 一键安装。
 
 ### 方式四：离线 `.tgz` 压缩包安装（GitHub Releases）
 1. 从 [Releases](https://github.com/LiuzhongjiKevin/dsh-session-fork-pr/releases) 下载 `dsh-session-fork-pr-0.5.0.tgz`（保留压缩格式，不要解压）。

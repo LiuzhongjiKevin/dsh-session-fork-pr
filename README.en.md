@@ -6,7 +6,7 @@
     <a href="./README.md">简体中文</a> · English
   </p>
   <p>
-    <img src="https://img.shields.io/badge/version-0.5.0-blue" alt="Version 0.5.0" />
+    <a href="https://www.npmjs.com/package/dsh-session-fork-pr"><img src="https://img.shields.io/npm/v/dsh-session-fork-pr?color=blue&label=npm" alt="npm version" /></a>
     <img src="https://img.shields.io/badge/DSH-%3E%3D0.2.2--rc.5-6366f1" alt="DSH >=0.2.2-rc.5" />
     <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License" />
     <img src="https://img.shields.io/badge/install-plug--and--play-10b981" alt="Zero-build plug-and-play" />
@@ -75,33 +75,33 @@ Parent sessions get a dedicated **Review Queue & History (`合入请求` / `审�
 
 Tested on **DeepSeek Harness Desktop & Web `0.2.2-rc.5`** (`engines.dsh: >=0.2.2-rc.5 <0.3.0`).
 
-### Option 1: Install from GitHub (Recommended — No Build Permission Needed)
+### Option 1: Install from npm (Recommended — Shortest One-Liner)
 
 **Via DSH Desktop UI:**
 1. Open **Plugins → Add Plugin (`插件 → 添加插件`)**.
 2. Paste:
    ```text
-   github:LiuzhongjiKevin/dsh-session-fork-pr
+   dsh-session-fork-pr
    ```
 3. Click **Install → Enable immediately** (restart DSH if prompted).
 
 **Via DSH CLI:**
 ```bash
 # For DSH Desktop profile
-dsh plugin --profile desktop add github:LiuzhongjiKevin/dsh-session-fork-pr
+dsh plugin --profile desktop add dsh-session-fork-pr
 
 # For DSH Web profile
-dsh plugin --profile web add github:LiuzhongjiKevin/dsh-session-fork-pr
+dsh plugin --profile web add dsh-session-fork-pr
 ```
 
-### Option 2: Install via DSH Discover / Community Marketplaces
-- **DSH Official Discover Index (`发现`)**: Enable the experimental **Custom Plugin Index (`自定义插件索引`)** bundle, add the index URL, search `Session Fork & PR` or `dsh-session-fork-pr`, and click **Install**.
-- **In-app `dsh-market` / `dsh-1024store`**: Search `dsh-session-fork-pr` and install with one click.
-
-### Option 3: Install from npm (Once Published)
+### Option 2: Install Directly from GitHub (No Build Permission Needed)
 ```bash
-dsh plugin --profile desktop add dsh-session-fork-pr
+dsh plugin --profile desktop add github:LiuzhongjiKevin/dsh-session-fork-pr
 ```
+
+### Option 3: Install via Community Marketplaces / DSH Discover
+- **In-app `dsh-1024store` / `dsh-market`**: Search `dsh-session-fork-pr` and install with one click.
+- **DSH Official Discover Index (`发现`)**: Enable the experimental **Custom Plugin Index (`自定义插件索引`)** bundle, add the index URL, search `Session Fork & PR` or `dsh-session-fork-pr`, and click **Install**.
 
 ### Option 4: Offline `.tgz` Tarball (GitHub Releases)
 1. Download `dsh-session-fork-pr-0.5.0.tgz` from [Releases](https://github.com/LiuzhongjiKevin/dsh-session-fork-pr/releases) (keep `.tgz` compressed).
