@@ -75,7 +75,15 @@ Parent sessions get a dedicated **Review Queue & History (`合入请求` / `审�
 
 Tested on **DeepSeek Harness Desktop & Web `0.2.2-rc.5`** (`engines.dsh: >=0.2.2-rc.5 <0.3.0`).
 
-### Option 1: Install from npm (Recommended — Shortest One-Liner)
+### Option 1: Let Your AI Agent Install It (Copy & Paste)
+
+Send this one-line prompt to your DSH / Claude Code / Codex agent:
+
+```text
+Install the DeepSeek Harness plugin `dsh-session-fork-pr` into my active DSH profile (`desktop` by default, or `web` if I use Web): run `dsh plugin --profile <profile> add dsh-session-fork-pr` (fallback to `github:LiuzhongjiKevin/dsh-session-fork-pr` if npm fails), then tell me if a restart is needed.
+```
+
+### Option 2: Install from npm (Recommended — Shortest One-Liner)
 
 **Via DSH Desktop UI:**
 1. Open **Plugins → Add Plugin (`插件 → 添加插件`)**.
@@ -94,16 +102,16 @@ dsh plugin --profile desktop add dsh-session-fork-pr
 dsh plugin --profile web add dsh-session-fork-pr
 ```
 
-### Option 2: Install Directly from GitHub (No Build Permission Needed)
+### Option 3: Install Directly from GitHub (No Build Permission Needed)
 ```bash
 dsh plugin --profile desktop add github:LiuzhongjiKevin/dsh-session-fork-pr
 ```
 
-### Option 3: Install via Community Marketplaces / DSH Discover
+### Option 4: Install via Community Marketplaces / DSH Discover
 - **In-app `dsh-1024store` / `dsh-market`**: Search `dsh-session-fork-pr` and install with one click.
 - **DSH Official Discover Index (`发现`)**: Enable the experimental **Custom Plugin Index (`自定义插件索引`)** bundle, add the index URL, search `Session Fork & PR` or `dsh-session-fork-pr`, and click **Install**.
 
-### Option 4: Offline `.tgz` Tarball (GitHub Releases)
+### Option 5: Offline `.tgz` Tarball (GitHub Releases)
 1. Download `dsh-session-fork-pr-0.5.0.tgz` from [Releases](https://github.com/LiuzhongjiKevin/dsh-session-fork-pr/releases) (keep `.tgz` compressed).
 2. In DSH Desktop, open **Plugins → Add Plugin**, paste the full file path, and click **Install → Enable**.
    Or via CLI:

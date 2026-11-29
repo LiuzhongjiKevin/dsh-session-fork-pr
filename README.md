@@ -53,7 +53,15 @@
 
 适配 **DeepSeek Harness 桌面版 / Web 版 `0.2.2-rc.5`**（`engines.dsh: >=0.2.2-rc.5 <0.3.0`）。
 
-### 方式一：通过 npm 一键安装（推荐，最短命令）
+### 方式一：直接让你的 Agent 帮你装（复制即用）
+
+直接把下面这句话复制发给 DSH / Claude Code / Codex 等任意 Agent 即可：
+
+```text
+请帮我安装 DSH 插件 dsh-session-fork-pr：检测我当前使用的 DSH profile（默认 desktop，如为 web 则用 web），运行 `dsh plugin --profile <profile> add dsh-session-fork-pr`（若 npm 镜像异常则改用 `github:LiuzhongjiKevin/dsh-session-fork-pr`），完成后告诉我是否需要重启生效。
+```
+
+### 方式二：通过 npm 一键安装（推荐，最短命令）
 
 **桌面端界面安装：**
 1. 在 DSH 打开 **插件 → 添加插件**。
@@ -72,16 +80,16 @@ dsh plugin --profile desktop add dsh-session-fork-pr
 dsh plugin --profile web add dsh-session-fork-pr
 ```
 
-### 方式二：通过 GitHub 直接安装（同样免构建授权）
+### 方式三：通过 GitHub 直接安装（同样免构建授权）
 ```powershell
 dsh plugin --profile desktop add github:LiuzhongjiKevin/dsh-session-fork-pr
 ```
 
-### 方式三：通过 DSH「发现」索引或社区插件市场搜索安装
+### 方式四：通过 DSH「发现」索引或社区插件市场搜索安装
 - **社区市场（`dsh-1024store` / `dsh-market`）**：在插件市场内直接搜索 `dsh-session-fork-pr` 安装启用。
 - **DSH 官方自定义插件索引（发现）**：在 **插件 → 实验性插件** 中开启 **自定义插件索引**，添加索引 URL 后搜索 `会话分支树与对话 PR` 或 `dsh-session-fork-pr` 一键安装。
 
-### 方式四：离线 `.tgz` 压缩包安装（GitHub Releases）
+### 方式五：离线 `.tgz` 压缩包安装（GitHub Releases）
 1. 从 [Releases](https://github.com/LiuzhongjiKevin/dsh-session-fork-pr/releases) 下载 `dsh-session-fork-pr-0.5.0.tgz`（保留压缩格式，不要解压）。
 2. 在 DSH 打开 **插件 → 添加插件**，粘贴文件的完整绝对路径，点击 **安装 → 立即启用**；或完全退出桌面版后执行：
    ```powershell
