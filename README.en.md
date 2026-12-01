@@ -3,7 +3,7 @@
   <h1>dsh-session-fork-pr</h1>
   <p><strong>GitHub-style Session Fork Tree, Interactive Branch Map & Quote-Backed Conversation PR Workflow for DeepSeek Harness (DSH)</strong></p>
   <p>
-    <a href="./README.md">简体中文</a> · English
+    <a href="./README.md">简体中文</a> · English · <a href="#live-demo-16s">16s Demo</a> · <a href="#why-dsh-session-fork-pr">Comparison</a> · <a href="#installation-plug-and-play">Quick Install</a>
   </p>
   <p>
     <a href="https://www.npmjs.com/package/dsh-session-fork-pr"><img src="https://img.shields.io/npm/v/dsh-session-fork-pr?color=blue&label=npm" alt="npm version" /></a>
@@ -15,15 +15,26 @@
 
 ---
 
-Explore side quests in parallel forked sessions **without polluting your main thread**, visualize multi-level lineage in an **interactive Branch Map**, and merge only **reviewed, quote-backed conclusions** back into any ancestor session via **Conversation Pull Requests**.
+> **Ask "just one quick side question" inside a long technical thread—and 20 turns later your main context is polluted, key decisions are buried, and starting fresh means losing all prior alignment?**
+>
+> **`dsh-session-fork-pr` brings Git-style branching & Pull Requests to DeepSeek Harness**: explore side quests in parallel forked sessions without touching your main thread, visualize multi-level lineage in an **interactive Branch Map**, and merge back **only reviewed, quote-backed conclusions** to any ancestor session.
 
-> **Zero build step required.** This package ships pre-built ESM code with a Cordis bundle patch (`dsh.bundle`), so it installs directly from GitHub, npm, DSH Discover indexes, or a `.tgz` archive without requiring `allowBuilds`.
+**Zero build step required.** Ships pre-built ESM code with a Cordis bundle patch (`dsh.bundle`), bilingual metadata (`locale/`), and no `prepare` script—installs directly from npm, GitHub, DSH Discover, or `.tgz` without requiring `allowBuilds`.
 
 ## Live Demo (16s)
 
 *Nested fork tree → click cross-level purple PR arrow to inspect verbatim quote provenance → review & accept pending PR #3 → Branch Map updates live:*
 
 ![DSH Session Fork & PR Interactive Demo](./assets/demo.gif)
+
+## Why `dsh-session-fork-pr`?
+
+| Dimension | Native DSH Fork | Generic Side-Chat | `dsh-session-fork-pr` |
+| --- | --- | --- | --- |
+| **Branch Tree & Map** | Flat session list; deep forks are hard to trace | Usually single-level scratchpad without tree topology | **Unlimited nested fork tree + Interactive Branch Map** (blue ancestor chain, zoom & jump) |
+| **Cross-Level PRs** | Manual copy-paste back to main thread | Typically limited to direct parent write-back | **Cross-level PRs to any ancestor**, visualized live as clickable **purple dashed arrows (`PR #N`)** |
+| **Review & Provenance** | No distillation or review queue | Whole-block summaries; hard to verify or revise | **Item-by-item review (accept / edit / reject / supersede)** with preserved verbatim quote provenance |
+| **Storage & Lock-In** | Native DSH sessions | May require build steps or custom thread formats | **Plain JSON state + native DSH sessions** (zero lock-in on uninstall); zero-build plug-and-play |
 
 ---
 

@@ -3,7 +3,7 @@
   <h1>dsh-session-fork-pr（DSH 会话分支树与对话 PR）</h1>
   <p><strong>为 DeepSeek Harness (DSH) 带来类 GitHub 的会话分支树、交互式分支地图与可溯源逐条审阅式对话 PR 工作流</strong></p>
   <p>
-    简体中文 · <a href="./README.en.md">English</a>
+    简体中文 · <a href="./README.en.md">English</a> · <a href="#16-秒完整交互演示">16 秒演示</a> · <a href="#为什么选择-dsh-session-fork-pr">方案对比</a> · <a href="#安装指南即插即用">一键安装</a>
   </p>
   <p>
     <a href="https://www.npmjs.com/package/dsh-session-fork-pr"><img src="https://img.shields.io/npm/v/dsh-session-fork-pr?color=blue&label=npm" alt="npm version" /></a>
@@ -15,15 +15,26 @@
 
 ---
 
-在子分支中并行探索问题而不污染主线上下文，通过 **分支地图** 一眼掌握多层分叉与跨级合入脉络，再像代码 Pull Request 一样**划选出处、提炼结论、逐条审阅并采纳回父会话**。
+> **在主对话里顺手追问几个支线问题，20 轮后上下文彻底跑偏、核心结论淹没在聊天记录里；重开新会话又丢了前面全部共识？**
+>
+> **`dsh-session-fork-pr` 把 Git 的分支与 Pull Request 带进 DeepSeek Harness**：把支线探索放进子分支并行推进而不污染主线上下文，通过 **交互式分支地图** 一眼掌握多层分叉与跨级合入脉络，再像代码 PR 一样**划选出处、提炼结论、逐条审阅并采纳回任意祖先会话**。
 
-> **免构建、即插即用**：本插件内置 Cordis 组合包声明（`dsh.bundle`）、宿主模块、双语元数据（`locale/`）、插件图标（`icon.svg`）与预构建客户端，无 `prepare` 构建脚本，通过 GitHub、npm、DSH「发现」索引或 `.tgz` 安装均**无需额外配置 `allowBuilds` 授权**。
+**免构建、即插即用**：内置 Cordis 组合包声明（`dsh.bundle`）、双语元数据（`locale/`）与预构建客户端，无 `prepare` 脚本；通过 npm、GitHub、DSH「发现」或 `.tgz` 安装均**无需 `allowBuilds` 授权**。
 
 ## 16 秒完整交互演示
 
 *侧栏多层分支树 → 点击跨级紫色 PR 虚线展开原文出处 → 逐条审阅并采纳 PR #3 → 分支地图实时出现新的合入箭头：*
 
 ![DSH Session Fork & PR 实机交互演示](./assets/demo.gif)
+
+## 为什么选择 `dsh-session-fork-pr`？
+
+| 维度 | DSH 原生分叉 | 普通侧栏对话 | `dsh-session-fork-pr` |
+| --- | --- | --- | --- |
+| **分支结构与可视化** | 平铺列表，多层分叉后难回溯关系 | 多为单层临时侧聊，缺少树状拓扑 | **侧栏无限嵌套分支树 + 交互式分支地图**（蓝线标祖先链、缩放跳转） |
+| **跨级合入与脉络** | 仅支持手工复制粘贴回主对话 | 通常只能回传当前直接父会话 | **支持跨多级直接 PR 回任意祖先**，分支地图紫色虚线箭头（`PR #N`）实时可见 |
+| **审阅控制与溯源** | 无结论提炼、无审阅队列 | 常见整段摘要注入，难核对细节与修订 | **逐条审阅（采纳 / 修订 / 拒绝 / 替换旧决定）**，每条保留逐字原文出处与轮次 |
+| **数据安全与零锁定** | 原生会话存储 | 部分依赖特定格式或需本地构建 | **纯 JSON 状态存储 + 原生 DSH 会话**，卸载零锁定；免 `allowBuilds` 即插即用 |
 
 ---
 
