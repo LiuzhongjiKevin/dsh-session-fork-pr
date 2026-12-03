@@ -38,7 +38,19 @@
 
 ---
 
-## 0.5.0 界面预览
+## 0.5.1 实际使用
+
+第一次使用时，可以在侧栏输入已有文件夹的完整路径来添加工作区。会话行上的「分支」和「审阅」保持可见；从搜索结果打开会话会回到对话正文。
+
+编辑 PR 时，合入目标和提交按钮固定在弹窗底部。桌面和窄屏都能边核对结论边选择目标。 [查看 390 像素宽的实测截图](./assets/pr-compose-narrow.jpg)
+
+![桌面端对话 PR 草稿与固定提交栏](./assets/pr-compose-desktop.jpg)
+
+### 下载此版本
+
+在 DSH 的 **插件 → 添加插件** 中输入下载文件的完整路径，安装并启用。 [下载 0.5.1 离线安装包](https://github.com/LiuzhongjiKevin/dsh-session-fork-pr/releases/download/v0.5.1/dsh-session-fork-pr-0.5.1.tgz)
+
+## 分支与审阅
 
 ### 1. 交互式分支地图与侧栏会话树
 在会话顶部打开 **分支地图**：
@@ -46,7 +58,7 @@
 - **紫色虚线箭头（`PR #N`）**：标记已采纳的对话 PR（支持跨级直接合入祖先会话）
 - 点击节点直接跳转对应对话，支持缩放查看完整未归档会话家族
 
-![分支地图与侧栏会话树](./assets/branch-map.png)
+![分支地图与侧栏会话树](./assets/branch-map-0.5.1.jpg)
 
 ### 2. 已采纳 PR 详情与原文出处溯源
 点击分支地图上的紫色虚线或 `PR` 编号，即可查看该次已采纳的结论条目，并展开核对合入时保存的原始轮次与逐字引文。
@@ -56,7 +68,7 @@
 ### 3. 对话 PR 审阅队列与审阅历史
 父会话与子会话均支持独立的 **合入请求 / 审阅历史** 面板：逐条核对、修订、拒绝或显式替换先前决定，采纳后在下次自然提问时自动安全投递并记录宿主回执。
 
-![对话 PR 审阅界面](./assets/pr-review.png)
+![审阅历史中的原文出处与已交付回执](./assets/pr-delivered.jpg)
 
 ---
 
@@ -69,10 +81,10 @@
 直接把下面这句话复制发给 DSH / Claude Code / Codex 等任意 Agent 即可：
 
 ```text
-请帮我安装 DSH 插件 dsh-session-fork-pr：检测我当前使用的 DSH profile（默认 desktop，如为 web 则用 web），运行 `dsh plugin --profile <profile> add dsh-session-fork-pr`（若 npm 镜像异常则改用 `github:LiuzhongjiKevin/dsh-session-fork-pr`），完成后告诉我是否需要重启生效。
+请帮我从 GitHub Release v0.5.1 安装 LiuzhongjiKevin/dsh-session-fork-pr 的 .tgz 文件，使用我当前的 DSH profile（桌面版为 desktop，Web 版为 web），并核对安装后的版本。
 ```
 
-### 方式二：通过 npm 一键安装（推荐，最短命令）
+### 方式二：安装 npm 当前发布版
 
 **桌面端界面安装：**
 1. 在 DSH 打开 **插件 → 添加插件**。
@@ -101,10 +113,10 @@ dsh plugin --profile desktop add github:LiuzhongjiKevin/dsh-session-fork-pr
 - **DSH 官方自定义插件索引（发现）**：在 **插件 → 实验性插件** 中开启 **自定义插件索引**，添加索引 URL 后搜索 `会话分支树与对话 PR` 或 `dsh-session-fork-pr` 一键安装。
 
 ### 方式五：离线 `.tgz` 压缩包安装（GitHub Releases）
-1. 从 [Releases](https://github.com/LiuzhongjiKevin/dsh-session-fork-pr/releases) 下载 `dsh-session-fork-pr-0.5.0.tgz`（保留压缩格式，不要解压）。
+1. 从 [v0.5.1 Release](https://github.com/LiuzhongjiKevin/dsh-session-fork-pr/releases/tag/v0.5.1) 下载 `dsh-session-fork-pr-0.5.1.tgz`，保留压缩格式。
 2. 在 DSH 打开 **插件 → 添加插件**，粘贴文件的完整绝对路径，点击 **安装 → 立即启用**；或完全退出桌面版后执行：
    ```powershell
-   dsh plugin --profile desktop add ./dsh-session-fork-pr-0.5.0.tgz
+   dsh plugin --profile desktop add ./dsh-session-fork-pr-0.5.1.tgz
    ```
 
 ---
@@ -138,6 +150,8 @@ dsh plugin --profile desktop add github:LiuzhongjiKevin/dsh-session-fork-pr
 ---
 
 ## 本地测试
+
+0.5.1 的 14 项自动化测试覆盖侧栏交互、分支关系、PR 审阅和投递。另在 DSH Web `0.2.2-rc.5` 使用本地固定模型回复实测了单条、自定义及整段合入，并在父会话下一次提问后核对了「已交付」回执。
 
 ```bash
 npm ci

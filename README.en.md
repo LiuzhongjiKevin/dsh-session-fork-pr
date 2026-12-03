@@ -38,7 +38,19 @@
 
 ---
 
-## Screenshots (v0.5.0)
+## Using 0.5.1
+
+Add an existing folder from the sidebar to start your first workspace. Branch and review actions stay visible on each session row. Opening a search result takes you directly to the conversation.
+
+The merge target and submit buttons stay at the bottom of the PR dialog as you edit. [See the 390-pixel layout](./assets/pr-compose-narrow.jpg)
+
+![Desktop PR draft with its target and submit controls visible](./assets/pr-compose-desktop.jpg)
+
+### Download this version
+
+In DSH, open **Plugins → Add Plugin**, enter the full path to the downloaded file, and enable the plugin. [Download the 0.5.1 offline package](https://github.com/LiuzhongjiKevin/dsh-session-fork-pr/releases/download/v0.5.1/dsh-session-fork-pr-0.5.1.tgz)
+
+## Branches and review
 
 ### 1. Interactive Branch Map & Session Fork Tree
 Open **Branch Map (`分支地图`)** from the conversation header to see the entire active fork family at a glance:
@@ -46,7 +58,7 @@ Open **Branch Map (`分支地图`)** from the conversation header to see the ent
 - **Purple dashed arrows (`PR #N`)**: accepted cross-level or parent-level Conversation PRs
 - Click any node to jump straight to that session; zoom in/out freely
 
-![Interactive Branch Map and Session Fork Tree](./assets/branch-map.png)
+![Interactive Branch Map and Session Fork Tree](./assets/branch-map-0.5.1.jpg)
 
 ### 2. Accepted PR Provenance & Quote Inspection
 Click any purple dashed merge line or PR badge on the Branch Map to inspect the accepted conclusions and expand the exact original turn & quoted text preserved at merge time.
@@ -56,13 +68,11 @@ Click any purple dashed merge line or PR badge on the Branch Map to inspect the 
 ### 3. Conversation PR Review Queue & History
 Parent sessions get a dedicated **Review Queue & History (`合入请求` / `审阅历史`)** where you can inspect, edit, reject, link, or explicitly supersede prior accepted decisions before delivering them on the parent's next natural turn.
 
-![Conversation PR Review Panel](./assets/pr-review.png)
+![Review history with the original quote and confirmed delivery receipt](./assets/pr-delivered.jpg)
 
 ---
 
 ## Key Features
-
-On first use, enter an existing folder path in the sidebar to add a workspace. Each session row keeps its branch and review actions visible. Opening a search result returns to the conversation. While drafting a PR, the target and submit controls stay at the bottom of the dialog.
 
 - **Nested Session Fork Tree in Sidebar**
   - Fork from the sidebar row, context menu, or any assistant turn (`在新对话中分支`), supporting arbitrary multi-level nesting.
@@ -86,17 +96,17 @@ On first use, enter an existing folder path in the sidebar to add a workspace. E
 
 ## Installation (Plug-and-Play)
 
-Tested on **DeepSeek Harness Desktop & Web `0.2.2-rc.5`** (`engines.dsh: >=0.2.2-rc.5 <0.3.0`).
+Supports **DeepSeek Harness Desktop & Web** (`engines.dsh: >=0.2.2-rc.5 <0.3.0`). The 0.5.1 end-to-end check used DSH Web `0.2.2-rc.5`.
 
 ### Option 1: Let Your AI Agent Install It (Copy & Paste)
 
 Send this one-line prompt to your DSH / Claude Code / Codex agent:
 
 ```text
-Install the DeepSeek Harness plugin `dsh-session-fork-pr` into my active DSH profile (`desktop` by default, or `web` if I use Web): run `dsh plugin --profile <profile> add dsh-session-fork-pr` (fallback to `github:LiuzhongjiKevin/dsh-session-fork-pr` if npm fails), then tell me if a restart is needed.
+Install the .tgz from GitHub Release v0.5.1 of LiuzhongjiKevin/dsh-session-fork-pr in my active DSH profile (desktop or web), then verify the installed version.
 ```
 
-### Option 2: Install from npm (Recommended — Shortest One-Liner)
+### Option 2: Install the current npm release
 
 **Via DSH Desktop UI:**
 1. Open **Plugins → Add Plugin (`插件 → 添加插件`)**.
@@ -125,16 +135,18 @@ dsh plugin --profile desktop add github:LiuzhongjiKevin/dsh-session-fork-pr
 - **DSH Official Discover Index (`发现`)**: Enable the experimental **Custom Plugin Index (`自定义插件索引`)** bundle, add the index URL, search `Session Fork & PR` or `dsh-session-fork-pr`, and click **Install**.
 
 ### Option 5: Offline `.tgz` Tarball (GitHub Releases)
-1. Download `dsh-session-fork-pr-0.5.0.tgz` from [Releases](https://github.com/LiuzhongjiKevin/dsh-session-fork-pr/releases) (keep `.tgz` compressed).
+1. Download `dsh-session-fork-pr-0.5.1.tgz` from [Release v0.5.1](https://github.com/LiuzhongjiKevin/dsh-session-fork-pr/releases/tag/v0.5.1) and keep the archive compressed.
 2. In DSH Desktop, open **Plugins → Add Plugin**, paste the full file path, and click **Install → Enable**.
    Or via CLI:
    ```powershell
-   dsh plugin --profile desktop add ./dsh-session-fork-pr-0.5.0.tgz
+   dsh plugin --profile desktop add ./dsh-session-fork-pr-0.5.1.tgz
    ```
 
 ---
 
 ## Development & Tests
+
+The 0.5.1 suite includes 14 tests covering sidebar interactions, branch lineage, PR review, and delivery. A separate DSH Web run used deterministic local model replies to exercise single-reply, custom, and whole-branch merges, then verified the delivery receipt after the next parent-session prompt.
 
 ```bash
 npm ci
