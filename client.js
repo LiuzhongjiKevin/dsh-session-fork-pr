@@ -11,6 +11,25 @@ window.__ModuleLoader__.load({id:'dsh-session-fork-pr',factory(require){
   function ForkMark(){
     return h('svg',{width:'1em',height:'1em',viewBox:'0 0 16 16',fill:'none',stroke:'#58a6ff',strokeWidth:2,strokeLinejoin:'round','aria-label':'已有子分支',style:{flexShrink:0}},h('path',{d:'M3.5 4v2q0 2 4.5 3 4.5-1 4.5-3V4M8 9v3'}),...[[3.5,3],[12.5,3],[8,13]].map(([cx,cy])=>h('circle',{key:cx,cx,cy,r:1.6})))
   }
+  function FirstWorkspace({createWorkspace,startSession}){
+    const [busy,setBusy]=React.useState(false),[error,setError]=React.useState('')
+    async function submit(event){
+      event.preventDefault()
+      const path=event.currentTarget.elements.path.value.trim()
+      if(busy)return
+      if(!path){setError('请输入文件夹的完整路径。');return}
+      setBusy(true);setError('')
+      try{
+        const workspace=await createWorkspace({path})
+        startSession(workspace.workspaceId,{clearPreviousDraft:false})
+      }catch(e){setError(/workspace\/invalid-path|ENOENT/.test(e.message)?'找不到可用的文件夹，请检查路径后重试。':'无法打开工作区：'+e.message)}
+      finally{setBusy(false)}
+    }
+    return h('form',{className:'workspace-start',onSubmit:submit},
+      h('label',{},'工作区文件夹',h('input',{className:'box',name:'path',required:true,disabled:busy,placeholder:'输入已有文件夹的完整路径'})),
+      error&&h('small',{role:'alert'},error),
+      h('button',{type:'submit',disabled:busy},busy?'正在打开…':'添加工作区'))
+  }
   function TurnCount({id,projection,sessions}){
     const outline=projection?.values.turnOutline
     const turns=Array.isArray(outline)?(outline.at(-1)?.turn??0):projection?.values.sessionStats?.turns
@@ -105,6 +124,7 @@ window.__ModuleLoader__.load({id:'dsh-session-fork-pr',factory(require){
     },[data])
     const selected=draft.selected||{},raw=React.useMemo(()=>rawItems(turns,selected),[turns,selected])
     const items=draft.items??raw, target=data?.targets.includes(draft.target)?draft.target:data?.targets[0]
+    const canSubmit=!!target&&items.length>0&&items.length<=40&&items.every(item=>item.text.trim()&&item.text.length<=12000&&(item.condition||'').length<=3000)
     const phrase=query.trim().toLowerCase()
     const visible=turns.filter(([turn,rows])=>('第'+turn+'轮').includes(phrase)||rows.some(r=>r.text.toLowerCase().includes(phrase)))
     const eligible=visible.filter(([,rows])=>rows.some(r=>r.role==='助手'))
@@ -141,13 +161,16 @@ window.__ModuleLoader__.load({id:'dsh-session-fork-pr',factory(require){
             selected[n]?.quote&&h('p',{className:'pr-meta'},'已选段：'+selected[n].quote.slice(0,120),button('恢复整轮回答',()=>setTurn(n,true),!rows.some(r=>r.role==='助手'))))))),
       h('section',{className:'pr-pane'},h('div',{className:'pr-generation'},button('生成结论',()=>generate(false),!raw.length),count>1&&button('总结为一条结论',()=>generate(true),!raw.length)),
         h('h3',{},'PR 草稿'),!items.length&&h('p',{className:'pr-meta'},'勾选左侧轮次即可引用回答，也可先让 DSH 生成结论。'),
-        ...items.map((item,i)=>h('fieldset',{key:i},h('legend',{},'结论 '+(i+1)),h('textarea',{'aria-label':'结论 '+(i+1),disabled:busy,value:item.text,onChange:e=>edit(i,{text:e.target.value})}),
-          h('input',{placeholder:'适用条件',disabled:busy,value:item.condition,onChange:e=>edit(i,{condition:e.target.value})}),
+        items.length>40&&h('p',{role:'alert'},'每次最多提交 40 项结论，请减少所选内容。'),
+        ...items.map((item,i)=>h('fieldset',{key:i},h('legend',{},'结论 '+(i+1)),h('textarea',{'aria-label':'结论 '+(i+1),'aria-invalid':!item.text.trim(),maxLength:12000,disabled:busy,value:item.text,onChange:e=>edit(i,{text:e.target.value})}),
+          !item.text.trim()&&h('small',{},'请填写结论，或删除本项。'),
+          h('input',{'aria-label':'结论 '+(i+1)+' 的适用条件',placeholder:'适用条件',maxLength:3000,disabled:busy,value:item.condition,onChange:e=>edit(i,{condition:e.target.value})}),
           h('details',{},h('summary',{},'核对来源'),...item.refs.map((ref,j)=>{const r=data.rows.find(r=>r.seq===ref.seq);return h('blockquote',{key:j},'第'+(r?.turn??ref.turn)+'轮 · '+(r?.role==='助手'?'DSH 回答':'用户提问')+'　'+ref.quote)})),
           button('删除本项',()=>update({items:items.filter((_,j)=>j!==i)})))),
-        h('label',{className:'pr-field'},'PR 标题',h('input',{disabled:busy,maxLength:160,placeholder:'可选，默认使用第一条结论',value:draft.title,onChange:e=>update({title:e.target.value})})))),
-      h('footer',{className:'pr-actions'},h('label',{},'合入目标 ',h('select',{'aria-label':'合入目标',disabled:busy,value:target||'',onChange:e=>update({target:e.target.value})},...data.targets.map(t=>h('option',{key:t,value:t},name(t))))),
-        button('提交 PR',()=>submit(false),!items.length||!target),h('div',{className:'pr-submit'},button('审阅并合入',()=>submit(true),!items.length||!target))))
+        h('label',{className:'pr-field'},'PR 标题',h('input',{disabled:busy,maxLength:160,placeholder:'可选，默认使用第一条结论',value:draft.title,onChange:e=>update({title:e.target.value})})))))
+    const footer=!review&&tab==='compose'&&mode==='custom'&&data&&h('footer',{className:'pr-actions'},
+      h('label',{},'合入目标 ',h('select',{'aria-label':'合入目标',disabled:busy,value:target||'',onChange:e=>update({target:e.target.value})},...data.targets.map(t=>h('option',{key:t,value:t},name(t))))),
+      button('提交 PR',()=>submit(false),!canSubmit),h('div',{className:'pr-submit'},button('审阅并合入',()=>submit(true),!canSubmit)))
     const tabs=root?[['review','合入请求'],['history','审阅历史']]:[['compose','对话 PR'],['review','合入请求']]
     return h('dialog',{ref:dialog,className:'dsh-conv-pr','aria-labelledby':'conv-pr-heading',onCancel:e=>{if(busy)e.preventDefault();else close()}},
       h('style',{},prStyles),h('header',{className:'pr-header'},h('button',{className:'pr-icon','aria-label':'返回',disabled:busy,onClick:back},'←'),
@@ -163,7 +186,7 @@ window.__ModuleLoader__.load({id:'dsh-session-fork-pr',factory(require){
             onSelect:()=>{setNotice('');fail('')},onSubmit:async parent=>{
               const result=await api('mergeWhole',id,{target:parent})
               setNotice(result.count?(result.repeated?'此前已合入':'已合入')+'「'+name(parent)+'」 · PR #'+result.number+' · '+result.count+' 条结论':'没有可合入的新结论。')
-            }}))))
+            }}))),footer)
   }
   function Review({id,name,number,selectPR,preselect,historyOnly,pendingOnly}){
     const [list,setList]=React.useState([]),[current,setCurrent]=React.useState(null),[checked,check]=React.useState({}),[choice,setChoice]=React.useState({}),[ai,setAI]=React.useState([]),[error,fail]=React.useState(''),[busy,wait]=React.useState(false),[editing,setEditing]=React.useState(null)
@@ -355,11 +378,12 @@ window.__ModuleLoader__.load({id:'dsh-session-fork-pr',factory(require){
       const sx=a.x+12,tx=b.x+cardWidth-12
       const d='M'+sx+' '+a.y+' v-10 H'+(a.x-14)+' V'+lane+' H'+(b.x+cardWidth+14)+' V'+(b.y-10)+' H'+tx+' V'+(b.y-1)
       const labelX=(sx+tx)/2
-      return h('g',{key:pr.number,className:'pr-edge',role:'button',tabIndex:0,'aria-label':'查看 PR #'+pr.number+' 合入详情',onClick:()=>inspect(pr),
-        onKeyDown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect(pr)}}},
+      return h('g',{key:pr.number,className:'pr-edge',onClick:()=>inspect(pr)},
         h('path',{d,className:'hit-path'}),h('path',{d,className:'merge-path',markerEnd:'url(#conv-map-arrow)'}),
-        h('rect',{x:labelX-57,y:lane-12,width:114,height:24,rx:6,fill:'var(--map-bg)'}),
-        h('text',{x:labelX,y:lane+4,textAnchor:'middle',fill:'var(--map-purple)',fontSize:12},'PR #'+pr.number+' · 已合入'))
+        h('g',{role:'button',tabIndex:0,'aria-label':'查看 PR #'+pr.number+' 合入详情',
+          onKeyDown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect(pr)}}},
+          h('rect',{x:labelX-57,y:lane-12,width:114,height:24,rx:6,fill:'var(--map-bg)'}),
+          h('text',{x:labelX,y:lane+4,textAnchor:'middle',fill:'var(--map-purple)',fontSize:12},'PR #'+pr.number+' · 已合入')))
     })
     return h('section',{className:'conv-map','aria-label':'分支地图'},h('style',{},mapStyles),
       h('div',{className:'conv-map-scroll',ref:viewport},h('div',{className:'conv-map-extent',style:{width:width*zoom,height:height*zoom}},
@@ -442,6 +466,9 @@ window.__ModuleLoader__.load({id:'dsh-session-fork-pr',factory(require){
     .dsh-conv-pr nav button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;margin:0;padding:9px 1px;color:var(--pr-muted)}
     .dsh-conv-pr nav button[aria-pressed=true]{color:var(--pr-accent);border-bottom-color:currentColor}
     .dsh-conv-pr .pr-body{overflow:auto;min-height:0;padding:18px 20px 22px;overscroll-behavior:contain}
+    .dsh-conv-pr>footer.pr-actions{flex:none;margin:0;padding:8px 20px;background:var(--pr-bg)}
+    .dsh-conv-pr>footer.pr-actions label{display:flex;align-items:center;gap:8px;white-space:nowrap}
+    .dsh-conv-pr textarea[aria-invalid=true]{border-color:var(--dsw-alias-state-error-primary,#ad4949)}
     .dsh-conv-pr .pr-columns{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:16px;align-items:start}
     .dsh-conv-pr .pr-pane{min-width:0;padding:16px;border:1px solid var(--pr-line);border-radius:10px;background:var(--pr-card)}
     .dsh-conv-pr .pr-meta,.dsh-conv-pr small{font-size:13px;color:var(--pr-muted)}.dsh-conv-pr p{margin:8px 0}
@@ -459,6 +486,7 @@ window.__ModuleLoader__.load({id:'dsh-session-fork-pr',factory(require){
     .dsh-conv-pr [role=status],.dsh-conv-pr [role=alert]{padding:8px 12px;border-left:3px solid var(--pr-accent)}.dsh-conv-pr [role=alert]{border-color:var(--dsw-alias-state-error-primary,#ad4949)}
     @media(min-width:801px){.dsh-conv-pr .pr-columns>.pr-pane{max-height:calc(88vh - 180px);overflow:auto}}
     @media(max-width:800px){.dsh-conv-pr .pr-columns{grid-template-columns:1fr}.dsh-conv-pr .pr-body{padding:12px}.dsh-conv-pr .pr-pane{padding:12px}}
+    @media(max-width:520px){.dsh-conv-pr>footer.pr-actions{padding:8px 12px;gap:4px;justify-content:flex-end}.dsh-conv-pr>footer.pr-actions label{flex-basis:100%}}
   `
   const styles=`
     .conv-tree{padding:4px 0;color:inherit;font:inherit;min-width:0;container-type:inline-size}
@@ -473,12 +501,15 @@ window.__ModuleLoader__.load({id:'dsh-session-fork-pr',factory(require){
     .conv-tree .row[aria-selected=true]{background:color-mix(in srgb,currentColor 12%,transparent)}
     .conv-tree .toggle,.conv-tree .spacer{width:19px;flex:0 0 19px;text-align:center;padding:0}
     .conv-tree .title{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;padding:4px 0}
-    .conv-tree .tools{display:flex;align-items:center;width:0;overflow:hidden;opacity:0;gap:2px}
-    .conv-tree .row:hover .tools,.conv-tree .row:focus-within .tools{width:auto;overflow:visible;opacity:1}
-    @media(hover:none){.conv-tree .tools{width:auto;overflow:visible;opacity:1}}
+    .conv-tree .tools{display:flex;align-items:center;flex:none;gap:2px;color:var(--dsw-alias-label-secondary,inherit)}
+    .conv-tree .tools button:hover,.conv-tree .tools button:focus-visible{background:var(--dsw-alias-interactive-bg-hover,#80808022);color:var(--dsw-alias-label-primary,inherit)}
     .conv-tree .branch-line{position:absolute;left:calc(3px + var(--indent));width:8px;height:15px;top:0;border-left:1px solid GrayText;border-bottom:1px solid GrayText;opacity:.45;pointer-events:none}
-    .conv-tree .tools button{flex:none;white-space:nowrap;padding:1px 3px;font-size:12px}
+    .conv-tree .tools button{flex:none;white-space:nowrap;min-width:22px;min-height:24px;padding:1px 3px;border-radius:4px;font-size:12px}
     .conv-tree .box{width:100%;box-sizing:border-box;color:inherit;background:transparent;border:1px solid GrayText;border-radius:5px;padding:4px}
+    .conv-tree .workspace-start{display:grid;gap:8px;margin:8px;font-size:13px}
+    .conv-tree .workspace-start input{margin-top:5px;padding:7px}
+    .conv-tree .workspace-start button{justify-self:start;border:1px solid var(--dsw-alias-border-l2,GrayText);border-radius:6px;padding:5px 10px}
+    .conv-tree .workspace-start [role=alert]{overflow-wrap:anywhere}
     .conv-tree .archived{opacity:.65}.conv-tree .folder{color:#68aaff}
     .conv-tree .turn-count{flex:none;font-size:.8em;color:var(--dsw-alias-label-secondary,GrayText);font-variant-numeric:tabular-nums;white-space:nowrap}
     .conv-tree .fork-form{padding:5px 8px 7px;margin-right:6px;border-left:1px solid var(--dsw-alias-border-primary,GrayText)}
@@ -612,7 +643,9 @@ window.__ModuleLoader__.load({id:'dsh-session-fork-pr',factory(require){
           const next=new Set(opened),seen=new Set([id]);let ancestor=edges[id]
           while(ancestor&&!seen.has(ancestor)){next.add(ancestor);seen.add(ancestor);ancestor=edges[ancestor]}
           remember(next);actions.setGroupExpanded(owned.get(id)||'',true)
-          setSearch(false);setQuery('');props.open(id)
+          setSearch(false);setQuery('')
+          if(search&&term)goToChat(id)
+          else props.open(id)
         }
         async function fork(title){
           if(busy)return;setBusy(true);fail('')
@@ -631,7 +664,7 @@ window.__ModuleLoader__.load({id:'dsh-session-fork-pr',factory(require){
             depth>0&&h('span',{className:'branch-line','aria-hidden':true}),
             parent?h('button',{className:'toggle','aria-label':(opened.has(id)?'收起 ':'展开 ')+name,onClick:()=>toggle(id)},opened.has(id)?'−':'+'):h('span',{className:'spacer'}),
             h('button',{className:'title',title:name,onClick:()=>open(id)},name),
-            h('span',{className:'tools'},!archived.has(id)&&(edges[id]?tool('PR',()=>setPanel(id),'对话 PR'):tool('合入请求',()=>setPanel(id),'合入请求与审阅历史')),!archived.has(id)&&tool('分支',()=>{if(!busy)setCreating(id)},'创建分支'),
+            h('span',{className:'tools'},!archived.has(id)&&(edges[id]?tool('PR',()=>setPanel(id),'对话 PR'):tool('审阅',()=>setPanel(id),'合入请求与审阅历史')),!archived.has(id)&&tool('分支',()=>{if(!busy)setCreating(id)},'创建分支'),
               renderFactorySlot('contextMenu.button',{target,label:'会话操作 '+name})),
             h(TurnCount,{id,projection:list.projectionsBySession[id],sessions}),parent&&h(ForkMark)),
             creating===id&&h(ForkForm,{name,depth,busy,onSubmit:fork,onCancel:()=>setCreating('')}))
@@ -647,6 +680,7 @@ window.__ModuleLoader__.load({id:'dsh-session-fork-pr',factory(require){
           h('div',{className:'toolbar'},h('strong',{},'工作区'),tool(glyph('search'),()=>setSearch(v=>!v),'搜索会话'),
             tool(glyph('filter'),()=>actions.setArchivedFilter(filter==='only'?'default':'only'),filter==='only'?'显示活动会话':'显示已归档会话'),
             tool('⋯',manage,'原生工作区管理')),
+          accounts.phase==='ready'&&!accounts.items.length&&!search&&filter==='default'&&h(FirstWorkspace,{createWorkspace:props.createWorkspace,startSession:props.startSession}),
           filter!=='default'&&tool(filter==='only'?'已归档 · 返回活动会话':'正在显示已归档会话',()=>actions.setArchivedFilter('default')),
           search&&h('input',{className:'box',ref:input,value:query,placeholder:'搜索会话标题或内容','aria-label':'搜索会话标题或内容',onChange:e=>setQuery(e.target.value),onKeyDown:e=>{if(e.key==='Escape'){setQuery('');setSearch(false)}}}),
           error&&h('p',{role:'alert'},error),

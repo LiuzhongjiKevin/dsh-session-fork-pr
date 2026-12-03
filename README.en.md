@@ -62,6 +62,8 @@ Parent sessions get a dedicated **Review Queue & History (`合入请求` / `审�
 
 ## Key Features
 
+On first use, enter an existing folder path in the sidebar to add a workspace. Each session row keeps its branch and review actions visible. Opening a search result returns to the conversation. While drafting a PR, the target and submit controls stay at the bottom of the dialog.
+
 - **Nested Session Fork Tree in Sidebar**
   - Fork from the sidebar row, context menu, or any assistant turn (`在新对话中分支`), supporting arbitrary multi-level nesting.
   - Inline rename input on branch creation (`分支 · <parent>`), live turn counter (including inherited history), `+ / −` in-place collapse/expand, workspace search (title, workspace, session ID, and indexed messages), and archive filtering.
@@ -135,6 +137,7 @@ dsh plugin --profile desktop add github:LiuzhongjiKevin/dsh-session-fork-pr
 ## Development & Tests
 
 ```bash
+npm ci
 npm test
 ```
 

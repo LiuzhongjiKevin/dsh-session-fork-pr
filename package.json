@@ -1,6 +1,6 @@
 {
   "name": "dsh-session-fork-pr",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "GitHub-style session fork tree, interactive branch map, and quote-backed conversation PR review workflow for DeepSeek Harness (DSH).",
   "license": "MIT",
   "author": "LiuzhongjiKevin",
@@ -60,5 +60,10 @@
         "@deepseek-ai/dsh-client-ui-conversation"
       ]
     }
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   }
 }
