@@ -7,7 +7,7 @@
   </p>
   <p>
     <a href="https://www.npmjs.com/package/dsh-session-fork-pr"><img src="https://img.shields.io/npm/v/dsh-session-fork-pr?color=blue&label=npm" alt="npm version" /></a>
-    <img src="https://img.shields.io/badge/DSH-%3E%3D0.2.2--rc.5-6366f1" alt="DSH >=0.2.2-rc.5" />
+    <img src="https://img.shields.io/badge/DSH-0.2.2--rc.5%20%7C%200.3.x-6366f1" alt="DSH >=0.2.2-rc.5 <0.4.0" />
     <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License" />
     <img src="https://img.shields.io/badge/安装方式-免构建即插即用-10b981" alt="免构建即插即用" />
   </p>
@@ -38,7 +38,9 @@
 
 ---
 
-## 0.5.1 实际使用
+## 0.5.2 实际使用
+
+适配 **DeepSeek Harness `0.3.x`（`0.3.0-rc.4` / `0.3.0`）与 `0.2.2-rc.5`**：补齐 DSH `0.3` 路由 `requestBody: 'buffered'` 声明，放宽 `engines.dsh` 至 `>=0.2.2-rc.5 <0.4.0`，并同步过滤 `origin: 'side'` 侧边会话。
 
 第一次使用时，可以在侧栏输入已有文件夹的完整路径来添加工作区。会话行上的「分支」和「审阅」保持可见；从搜索结果打开会话会回到对话正文。
 
@@ -48,7 +50,7 @@
 
 ### 下载此版本
 
-在 DSH 的 **插件 → 添加插件** 中输入下载文件的完整路径，安装并启用。 [下载 0.5.1 离线安装包](https://github.com/LiuzhongjiKevin/dsh-session-fork-pr/releases/download/v0.5.1/dsh-session-fork-pr-0.5.1.tgz)
+在 DSH 的 **插件 → 添加插件** 中输入下载文件的完整路径，安装并启用。 [下载 0.5.2 离线安装包](https://github.com/LiuzhongjiKevin/dsh-session-fork-pr/releases/download/v0.5.2/dsh-session-fork-pr-0.5.2.tgz)
 
 ## 分支与审阅
 
@@ -74,14 +76,14 @@
 
 ## 安装指南（即插即用）
 
-适配 **DeepSeek Harness 桌面版 / Web 版 `0.2.2-rc.5`**（`engines.dsh: >=0.2.2-rc.5 <0.3.0`）。
+适配 **DeepSeek Harness 桌面版 / Web 版 `0.2.2-rc.5` 与 `0.3.x`**（`engines.dsh: >=0.2.2-rc.5 <0.4.0`）。
 
 ### 方式一：直接让你的 Agent 帮你装（复制即用）
 
 直接把下面这句话复制发给 DSH / Claude Code / Codex 等任意 Agent 即可：
 
 ```text
-请帮我从 GitHub Release v0.5.1 安装 LiuzhongjiKevin/dsh-session-fork-pr 的 .tgz 文件，使用我当前的 DSH profile（桌面版为 desktop，Web 版为 web），并核对安装后的版本。
+请帮我从 GitHub Release v0.5.2 安装 LiuzhongjiKevin/dsh-session-fork-pr 的 .tgz 文件，使用我当前的 DSH profile（桌面版为 desktop，Web 版为 web），并核对安装后的版本。
 ```
 
 ### 方式二：安装 npm 当前发布版
@@ -113,10 +115,10 @@ dsh plugin --profile desktop add github:LiuzhongjiKevin/dsh-session-fork-pr
 - **DSH 官方自定义插件索引（发现）**：在 **插件 → 实验性插件** 中开启 **自定义插件索引**，添加索引 URL 后搜索 `会话分支树与对话 PR` 或 `dsh-session-fork-pr` 一键安装。
 
 ### 方式五：离线 `.tgz` 压缩包安装（GitHub Releases）
-1. 从 [v0.5.1 Release](https://github.com/LiuzhongjiKevin/dsh-session-fork-pr/releases/tag/v0.5.1) 下载 `dsh-session-fork-pr-0.5.1.tgz`，保留压缩格式。
+1. 从 [v0.5.2 Release](https://github.com/LiuzhongjiKevin/dsh-session-fork-pr/releases/tag/v0.5.2) 下载 `dsh-session-fork-pr-0.5.2.tgz`，保留压缩格式。
 2. 在 DSH 打开 **插件 → 添加插件**，粘贴文件的完整绝对路径，点击 **安装 → 立即启用**；或完全退出桌面版后执行：
    ```powershell
-   dsh plugin --profile desktop add ./dsh-session-fork-pr-0.5.1.tgz
+   dsh plugin --profile desktop add ./dsh-session-fork-pr-0.5.2.tgz
    ```
 
 ---
@@ -151,7 +153,7 @@ dsh plugin --profile desktop add github:LiuzhongjiKevin/dsh-session-fork-pr
 
 ## 本地测试
 
-0.5.1 的 14 项自动化测试覆盖侧栏交互、分支关系、PR 审阅和投递。另在 DSH Web `0.2.2-rc.5` 使用本地固定模型回复实测了单条、自定义及整段合入，并在父会话下一次提问后核对了「已交付」回执。
+0.5.2 的 16 项自动化测试覆盖宿主路由注册、侧栏交互、分支关系、PR 审阅和投递。另在 DSH `0.3.0-rc.4` 使用本地固定模型回复实测了分支树、分支地图、单条/自定义/整段合入及父会话下一轮「已交付」回执。
 
 ```bash
 npm ci

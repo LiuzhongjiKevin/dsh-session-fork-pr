@@ -7,7 +7,7 @@
   </p>
   <p>
     <a href="https://www.npmjs.com/package/dsh-session-fork-pr"><img src="https://img.shields.io/npm/v/dsh-session-fork-pr?color=blue&label=npm" alt="npm version" /></a>
-    <img src="https://img.shields.io/badge/DSH-%3E%3D0.2.2--rc.5-6366f1" alt="DSH >=0.2.2-rc.5" />
+    <img src="https://img.shields.io/badge/DSH-0.2.2--rc.5%20%7C%200.3.x-6366f1" alt="DSH >=0.2.2-rc.5 <0.4.0" />
     <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License" />
     <img src="https://img.shields.io/badge/install-plug--and--play-10b981" alt="Zero-build plug-and-play" />
   </p>
@@ -38,7 +38,9 @@
 
 ---
 
-## Using 0.5.1
+## Using 0.5.2
+
+Compatible with **DeepSeek Harness `0.3.x` (`0.3.0-rc.4` / `0.3.0`) and `0.2.2-rc.5`**: declares `requestBody: 'buffered'` on the plugin's `POST` fetch route for DSH `0.3`, widens `engines.dsh` to `>=0.2.2-rc.5 <0.4.0`, and filters `origin: 'side'` sessions from the fork tree.
 
 Add an existing folder from the sidebar to start your first workspace. Branch and review actions stay visible on each session row. Opening a search result takes you directly to the conversation.
 
@@ -48,7 +50,7 @@ The merge target and submit buttons stay at the bottom of the PR dialog as you e
 
 ### Download this version
 
-In DSH, open **Plugins → Add Plugin**, enter the full path to the downloaded file, and enable the plugin. [Download the 0.5.1 offline package](https://github.com/LiuzhongjiKevin/dsh-session-fork-pr/releases/download/v0.5.1/dsh-session-fork-pr-0.5.1.tgz)
+In DSH, open **Plugins → Add Plugin**, enter the full path to the downloaded file, and enable the plugin. [Download the 0.5.2 offline package](https://github.com/LiuzhongjiKevin/dsh-session-fork-pr/releases/download/v0.5.2/dsh-session-fork-pr-0.5.2.tgz)
 
 ## Branches and review
 
@@ -96,14 +98,14 @@ Parent sessions get a dedicated **Review Queue & History (`合入请求` / `审�
 
 ## Installation (Plug-and-Play)
 
-Supports **DeepSeek Harness Desktop & Web** (`engines.dsh: >=0.2.2-rc.5 <0.3.0`). The 0.5.1 end-to-end check used DSH Web `0.2.2-rc.5`.
+Supports **DeepSeek Harness Desktop & Web `0.2.2-rc.5` & `0.3.x`** (`engines.dsh: >=0.2.2-rc.5 <0.4.0`). The 0.5.2 end-to-end check verified DSH `0.3.0-rc.4`.
 
 ### Option 1: Let Your AI Agent Install It (Copy & Paste)
 
 Send this one-line prompt to your DSH / Claude Code / Codex agent:
 
 ```text
-Install the .tgz from GitHub Release v0.5.1 of LiuzhongjiKevin/dsh-session-fork-pr in my active DSH profile (desktop or web), then verify the installed version.
+Install the .tgz from GitHub Release v0.5.2 of LiuzhongjiKevin/dsh-session-fork-pr in my active DSH profile (desktop or web), then verify the installed version.
 ```
 
 ### Option 2: Install the current npm release
@@ -135,18 +137,18 @@ dsh plugin --profile desktop add github:LiuzhongjiKevin/dsh-session-fork-pr
 - **DSH Official Discover Index (`发现`)**: Enable the experimental **Custom Plugin Index (`自定义插件索引`)** bundle, add the index URL, search `Session Fork & PR` or `dsh-session-fork-pr`, and click **Install**.
 
 ### Option 5: Offline `.tgz` Tarball (GitHub Releases)
-1. Download `dsh-session-fork-pr-0.5.1.tgz` from [Release v0.5.1](https://github.com/LiuzhongjiKevin/dsh-session-fork-pr/releases/tag/v0.5.1) and keep the archive compressed.
+1. Download `dsh-session-fork-pr-0.5.2.tgz` from [Release v0.5.2](https://github.com/LiuzhongjiKevin/dsh-session-fork-pr/releases/tag/v0.5.2) and keep the archive compressed.
 2. In DSH Desktop, open **Plugins → Add Plugin**, paste the full file path, and click **Install → Enable**.
    Or via CLI:
    ```powershell
-   dsh plugin --profile desktop add ./dsh-session-fork-pr-0.5.1.tgz
+   dsh plugin --profile desktop add ./dsh-session-fork-pr-0.5.2.tgz
    ```
 
 ---
 
 ## Development & Tests
 
-The 0.5.1 suite includes 14 tests covering sidebar interactions, branch lineage, PR review, and delivery. A separate DSH Web run used deterministic local model replies to exercise single-reply, custom, and whole-branch merges, then verified the delivery receipt after the next parent-session prompt.
+The 0.5.2 suite includes 16 tests covering host route registration, sidebar interactions, branch lineage, PR review, and delivery. A separate DSH `0.3.0-rc.4` run used deterministic local model replies to exercise the fork tree, branch map, single-reply, custom, and whole-branch merges, then verified the delivery receipt after the next parent-session prompt.
 
 ```bash
 npm ci

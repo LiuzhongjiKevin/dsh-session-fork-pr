@@ -1,6 +1,6 @@
 {
   "name": "dsh-session-fork-pr",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "GitHub-style session fork tree, interactive branch map, and quote-backed conversation PR review workflow for DeepSeek Harness (DSH).",
   "license": "MIT",
   "author": "LiuzhongjiKevin",
@@ -46,7 +46,7 @@
     "test": "node --test test/*.test.mjs"
   },
   "engines": {
-    "dsh": ">=0.2.2-rc.5 <0.3.0"
+    "dsh": ">=0.2.2-rc.5 <0.4.0"
   },
   "dsh": {
     "bundle": {

@@ -65,7 +65,7 @@ export function apply(ctx) {
   })
   async function rows(signal) {
     const {items}=await ctx.sessionController.list({},signal)
-    return items.filter(row=>row.origin!=='subagent')
+    return items.filter(row=>row.origin!=='subagent'&&row.origin!=='side')
   }
   async function execute(input,signal) {
     const state=await read()
@@ -95,7 +95,7 @@ export function apply(ctx) {
     return reviewAction(context)
   }
   registerDelivery(ctx,read)
-  ctx.connection.fetch.register({path:'/api/conversation-pr/action',methods:['POST'],async fetch(req) {
+  ctx.connection.fetch.register({path:'/api/conversation-pr/action',methods:['POST'],requestBody:'buffered',async fetch(req) {
     if(!req.headers.get('content-type')?.startsWith('application/json')) return new Response(null,{status:415})
     try {
       const input=await req.json()

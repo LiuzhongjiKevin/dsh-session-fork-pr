@@ -1,5 +1,5 @@
 function indexSessions(rows) {
-  return new Map(rows.filter(row => row.origin !== 'subagent').map(row => [row.sessionId, row]))
+  return new Map(rows.filter(row => row.origin !== 'subagent' && row.origin !== 'side').map(row => [row.sessionId, row]))
 }
 
 function parentOf(id, index, recorded) {

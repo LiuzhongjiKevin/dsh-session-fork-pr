@@ -112,3 +112,19 @@ test('从搜索结果打开会话时，从先前的地图视图返回对话',asy
   await act(()=>hit.click())
   assert.equal(activeView,'chat')
 })
+
+test('侧栏会话树过滤 subagent 与 side 会话',async t=>{
+  const page=await renderTree(t,{
+    useSessions:()=>({
+      byId:{
+        main:{id:'main',title:'主对话',updatedAt:3},
+        sub:{id:'sub',title:'子代理',origin:'subagent',updatedAt:2},
+        side:{id:'side',title:'侧边提问',origin:'side',updatedAt:1}
+      },
+      projectionsBySession:{main:{values:{turnOutline:[]}}}
+    }),
+    renderFactorySlot:()=>null
+  })
+  const labels=[...page.querySelectorAll('[role=treeitem]')].map(el=>el.getAttribute('aria-label'))
+  assert.deepEqual(labels,['主对话'])
+})

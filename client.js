@@ -633,7 +633,7 @@ window.__ModuleLoader__.load({id:'dsh-session-fork-pr',factory(require){
         })
         const ungrouped={key:'',name:'未分组',ids:[]}
         const groupMap=new Map(groups.map(g=>[g.key,g]));groups.push(ungrouped);groupMap.set('',ungrouped)
-        const rows=Object.values(list.byId).filter(s=>s.origin!=='subagent'&&(!s.blank||s.retainedBy?.mainView>0||edges[s.id]))
+        const rows=Object.values(list.byId).filter(s=>s.origin!=='subagent'&&s.origin!=='side'&&(!s.blank||s.retainedBy?.mainView>0||edges[s.id]))
         for(const row of rows)groupMap.get(owned.get(row.id)||'').ids.push(row.id)
         const label=id=>list.byId[id]?.title||list.byId[id]?.displayTitle||'新会话'
         const filter=view.archivedFilter||'default'
